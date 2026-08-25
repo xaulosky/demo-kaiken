@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kaiken Spa & Peluquería Canina | Seleccionador Dinámico de Cortes y Citas</title>
+  <meta name="description" content="Peluquería canina y spa de belleza para perros. Reserva tu cita con nuestro seleccionador dinámico de cortes según raza, tamaño y tipo de pelo.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Main Custom Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       HEADER & NAVIGATION
+       ========================================================================== -->
+  <header class="header">
+    <div class="container nav-container">
+      <a href="#" class="logo brand-header-logo" aria-label="Kaikén Pet Center">
+        <img src="assets/logo_kaiken.svg" alt="Kaikén Pet Center Logo" class="logo-svg-img">
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#inicio" class="active">Inicio</a></li>
+        <li><a href="#selector-corte">Seleccionador de Corte</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#galeria">Estilos</a></li>
+        <li><a href="#opiniones">Opiniones</a></li>
+      </ul>
+
+      <div class="nav-cta">
+        <a href="#selector-corte" class="btn btn-primary btn-sm">
+          <i class="fa-solid fa-scissors"></i> Diseñar Corte
+        </a>
+        <button class="mobile-toggle" aria-label="Abrir Menú">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       HERO SECTION
+       ========================================================================== -->
+  <section class="hero" id="inicio">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <div class="hero-badge">
+          <i class="fa-solid fa-sparkles"></i> <span>Peluquería Canina de Alta Gama</span> & Spa
+        </div>
+        <h1 class="hero-title">El corte perfecto para tu <span>mejor amigo</span></h1>
+        <p class="hero-description">
+          Utiliza nuestro <strong>Seleccionador Dinámico</strong> para personalizar el servicio ideal según la raza, el tamaño y la calidad del manto de tu perro. ¡Cuidado libre de estrés con cosmética natural!
+        </p>
+
+        <div class="hero-actions">
+          <a href="#selector-corte" class="btn btn-primary">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Seleccionar Corte y Agendar
+          </a>
+          <a href="#galeria" class="btn btn-outline">
+            <i class="fa-solid fa-image"></i> Ver Trabajos
+          </a>
+        </div>
+
+        <div class="hero-features">
+          <div class="feature-item">
+            <i class="fa-solid fa-shield-cat"></i> Groomers Certificados
+          </div>
+          <div class="feature-item">
+            <i class="fa-solid fa-leaf"></i> Cosmética 100% Orgánica
+          </div>
+          <div class="feature-item">
+            <i class="fa-solid fa-heart"></i> Spa Trato Dulce
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-image-container">
+        <div class="hero-image-card">
+          <img src="assets/hero_dog_spa.png" alt="Perro feliz en Kaiken Spa Canino">
+        </div>
+
+        <div class="floating-card floating-card-1">
+          <div class="floating-icon">
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <div class="floating-info">
+            <strong>4.9 / 5.0 Rating</strong>
+            <span>+1,200 Peludos Felices</span>
+          </div>
+        </div>
+
+        <div class="floating-card floating-card-2">
+          <div class="floating-icon">
+            <i class="fa-solid fa-clock"></i>
+          </div>
+          <div class="floating-info">
+            <strong>Citas Rápidas</strong>
+            <span>Selección en 2 minutos</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       DYNAMIC HAIRCUT SELECTOR & BOOKING SECTION
+       ========================================================================== -->
+  <section class="selector-section" id="selector-corte">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-tag"><i class="fa-solid fa-sliders"></i> Asistente Interactivo</span>
+        <h2 class="section-title">Seleccionador Dinámico de Corte & Citas</h2>
+        <p class="section-subtitle">Personaliza las necesidades de tu perro para calcular el precio exacto, la duración estimada y agendar en un par de clics.</p>
+      </div>
+
+      <div class="selector-wrapper">
+        <!-- Progress Steps Bar -->
+        <div class="selector-steps">
+          <div class="step-item active" id="step-indicator-1">
+            <div class="step-number">1</div>
+            <div class="step-title">Perfil del Peludo</div>
+          </div>
+          <div class="step-item" id="step-indicator-2">
+            <div class="step-number">2</div>
+            <div class="step-title">Estilo & Tratamiento</div>
+          </div>
+          <div class="step-item" id="step-indicator-3">
+            <div class="step-number">3</div>
+            <div class="step-title">Horario & Cita</div>
+          </div>
+          <div class="step-item" id="step-indicator-4">
+            <div class="step-number">4</div>
+            <div class="step-title">Resumen & Datos</div>
+          </div>
+        </div>
+
+        <div class="selector-body">
+          <!-- Step Form Interactive Container -->
+          <div class="selector-content">
+            
+            <!-- STEP 1: DOG PROFILE & HAIR TYPE -->
+            <div class="form-step active" id="step-content-1">
+              <div class="step-heading">
+                <h3><i class="fa-solid fa-dog"></i> Paso 1: ¿Cómo es tu perro?</h3>
+                <p>Indica la raza, el peso y la condición del manto para ajustar el tratamiento adecuado.</p>
+              </div>
+
+              <!-- Breed Select -->
+              <div class="form-group">
+                <label class="form-label" for="breed-select"><i class="fa-solid fa-paw"></i> Selecciona la Raza de tu perro:</label>
+                <div class="select-wrapper">
+                  <select id="breed-select">
+                    <!-- Populated via JS -->
+                  </select>
+                </div>
+              </div>
+
+              <!-- Dog Size Selector Cards & Interactive Slider -->
+              <div class="form-group size-selector-group">
+                <div class="size-header-wrapper">
+                  <label class="form-label"><i class="fa-solid fa-weight-scale"></i> Tamaño y Peso del perro:</label>
+                  
+                  <!-- Interactive Weight Slider Control -->
+                  <div class="weight-slider-box">
+                    <span class="weight-label">Ajustar peso: <strong id="weight-display-val">5 kg</strong></span>
+                    <input type="range" id="dog-weight-slider" min="1" max="60" value="5" step="1">
+                  </div>
+                </div>
+
+                <div class="option-grid-4 size-grid">
+                  <label class="option-card size-card" data-size="small">
+                    <input type="radio" name="dog-size" value="small" checked>
+                    <div class="size-card-badge">Base $18.000</div>
+                    <div class="option-icon size-icon"><i class="fa-solid fa-dog"></i></div>
+                    <span class="option-title">Pequeño</span>
+                    <span class="option-sub">Hasta 8 kg</span>
+                    <span class="breed-examples">Ej: Chihuahua, Toy, Maltés</span>
+                    <div class="size-time-tag"><i class="fa-solid fa-clock"></i> 60 min</div>
+                  </label>
+
+                  <label class="option-card size-card" data-size="medium">
+                    <input type="radio" name="dog-size" value="medium">
+                    <div class="size-card-badge">Base $25.000</div>
+                    <div class="option-icon size-icon size-medium-icon"><i class="fa-solid fa-dog"></i></div>
+                    <span class="option-title">Mediano</span>
+                    <span class="option-sub">8 - 20 kg</span>
+                    <span class="breed-examples">Ej: Cocker, Beagle, Frenchie</span>
+                    <div class="size-time-tag"><i class="fa-solid fa-clock"></i> 75 min</div>
+                  </label>
+
+                  <label class="option-card size-card" data-size="large">
+                    <input type="radio" name="dog-size" value="large">
+                    <div class="size-card-badge">Base $32.000</div>
+                    <div class="option-icon size-icon size-large-icon"><i class="fa-solid fa-shield-dog"></i></div>
+                    <span class="option-title">Grande</span>
+                    <span class="option-sub">20 - 35 kg</span>
+                    <span class="breed-examples">Ej: Golden, Labrador, Husky</span>
+                    <div class="size-time-tag"><i class="fa-solid fa-clock"></i> 90 min</div>
+                  </label>
+
+                  <label class="option-card size-card" data-size="giant">
+                    <input type="radio" name="dog-size" value="giant">
+                    <div class="size-card-badge">Base $42.000</div>
+                    <div class="option-icon size-icon size-giant-icon"><i class="fa-solid fa-shield-dog"></i></div>
+                    <span class="option-title">Gigante</span>
+                    <span class="option-sub">Más de 35 kg</span>
+                    <span class="breed-examples">Ej: Gran Danés, Mastín</span>
+                    <div class="size-time-tag"><i class="fa-solid fa-clock"></i> 120 min</div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Hair Quality / Condition -->
+              <div class="form-group">
+                <label class="form-label"><i class="fa-solid fa-scissors"></i> Calidad / Estado actual del pelo:</label>
+                <div class="option-grid-3">
+                  <label class="option-card">
+                    <input type="radio" name="hair-type" value="short">
+                    <span class="option-title"><i class="fa-solid fa-feather"></i> Corto / Liso</span>
+                    <span class="option-sub">Mantenimiento sencillo</span>
+                  </label>
+
+                  <label class="option-card">
+                    <input type="radio" name="hair-type" value="long">
+                    <span class="option-title"><i class="fa-solid fa-wind"></i> Largo / Abundante</span>
+                    <span class="option-sub">Requiere cepillado a tijera</span>
+                  </label>
+
+                  <label class="option-card">
+                    <input type="radio" name="hair-type" value="curly" checked>
+                    <span class="option-title"><i class="fa-solid fa-ring"></i> Rizado / Afro</span>
+                    <span class="option-sub">Caniches, Malteses, etc.</span>
+                  </label>
+
+                  <label class="option-card">
+                    <input type="radio" name="hair-type" value="double">
+                    <span class="option-title"><i class="fa-solid fa-layer-group"></i> Doble Capa</span>
+                    <span class="option-sub">Muda intensa (Husky, Golden)</span>
+                  </label>
+
+                  <label class="option-card">
+                    <input type="radio" name="hair-type" value="knots">
+                    <span class="option-title"><i class="fa-solid fa-knot"></i> Con Nudos</span>
+                    <span class="option-sub">Desanudado y acondicionador</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Temperament -->
+              <div class="form-group">
+                <label class="form-label" for="temperament-select"><i class="fa-solid fa-face-smile"></i> Temperamento o Necesidades Especiales:</label>
+                <div class="select-wrapper">
+                  <select id="temperament-select">
+                    <option value="Tranquilo">Tranquilo / Habitual en peluquería</option>
+                    <option value="Cachorro">Primera vez / Cachorro (Cuidado extra pausado)</option>
+                    <option value="Senior">Senior / Edad avanzada (Manejo suave)</option>
+                    <option value="Sensible/Nervioso">Sensible o miedoso con ruidos de secador</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 2: HAIRCUT STYLE & ADDONS -->
+            <div class="form-step" id="step-content-2">
+              <div class="step-heading">
+                <h3><i class="fa-solid fa-wand-magic-sparkles"></i> Paso 2: Elige el Estilo y Tratamiento</h3>
+                <p>Selecciona el tipo de corte deseado y añade cuidados spa complementarios.</p>
+              </div>
+
+              <!-- Service Type Cards -->
+              <div class="service-cards-grid">
+                <label class="service-card">
+                  <input type="radio" name="service-type" value="bano-spa">
+                  <div class="service-card-header">
+                    <div class="service-name">Baño Spa & Mantenimiento</div>
+                    <span class="service-tag">Básico</span>
+                  </div>
+                  <p class="service-desc">Baño con dermochampú suave, secado a mano, cepillado, zona higiénica y vaciado de glándulas.</p>
+                  <div class="service-meta">
+                    <span>Incluido en Base</span>
+                    <i class="fa-solid fa-shower"></i>
+                  </div>
+                </label>
+
+                <label class="service-card">
+                  <input type="radio" name="service-type" value="corte-raza">
+                  <div class="service-card-header">
+                    <div class="service-name">Corte Completo de Raza</div>
+                    <span class="service-tag">Popular</span>
+                  </div>
+                  <p class="service-desc">Baño spa completo + arreglo estándar de raza a máquina y perfilado a tijera en patas y cara.</p>
+                  <div class="service-meta">
+                    <span>+$8.000</span>
+                    <i class="fa-solid fa-scissors"></i>
+                  </div>
+                </label>
+
+                <label class="service-card">
+                  <input type="radio" name="service-type" value="corte-osito" checked>
+                  <div class="service-card-header">
+                    <div class="service-name">Estilo Osito / Teddy Bear</div>
+                    <span class="service-tag">Recomendado</span>
+                  </div>
+                  <p class="service-desc">Corte redondeado super esponjoso en cara y orejas. ¡El favorito para Caniches y Malteses!</p>
+                  <div class="service-meta">
+                    <span>+$10.000</span>
+                    <i class="fa-solid fa-face-smile-beam"></i>
+                  </div>
+                </label>
+
+                <label class="service-card">
+                  <input type="radio" name="service-type" value="deslanado">
+                  <div class="service-card-header">
+                    <div class="service-name">Deslanado Profundo Anti-Muda</div>
+                    <span class="service-tag">Especial</span>
+                  </div>
+                  <p class="service-desc">Eliminación intensiva de pelo subyacente muerto con cosmética expulsora de pelo. Ideal para mudas.</p>
+                  <div class="service-meta">
+                    <span>+$12.000</span>
+                    <i class="fa-solid fa-wind"></i>
+                  </div>
+                </label>
+
+                <label class="service-card">
+                  <input type="radio" name="service-type" value="stripping">
+                  <div class="service-card-header">
+                    <div class="service-name">Stripping Técnico (Pelo Duro)</div>
+                    <span class="service-tag">Técnico</span>
+                  </div>
+                  <p class="service-desc">Arrancado manual del pelo maduro para renovar la capa dura en Schnauzers, Teckels y Terriers.</p>
+                  <div class="service-meta">
+                    <span>+$15.000</span>
+                    <i class="fa-solid fa-hand-sparkles"></i>
+                  </div>
+                </label>
+              </div>
+
+              <!-- Add-ons Selection -->
+              <div class="form-group">
+                <label class="form-label"><i class="fa-solid fa-plus-circle"></i> Complementos Spa Adicionales:</label>
+                <div class="addons-grid">
+                  <label class="addon-card">
+                    <input type="checkbox" name="addon-option" value="unas">
+                    <div class="addon-info">
+                      <strong>Corte y Pulido de Uñas</strong>
+                      <span>+$4.000</span>
+                    </div>
+                  </label>
+
+                  <label class="addon-card">
+                    <input type="checkbox" name="addon-option" value="oidos">
+                    <div class="addon-info">
+                      <strong>Limpieza de Oídos</strong>
+                      <span>+$3.000</span>
+                    </div>
+                  </label>
+
+                  <label class="addon-card">
+                    <input type="checkbox" name="addon-option" value="argan">
+                    <div class="addon-info">
+                      <strong>Mascarilla Argán / Nutrición</strong>
+                      <span>+$5.000</span>
+                    </div>
+                  </label>
+
+                  <label class="addon-card">
+                    <input type="checkbox" name="addon-option" value="lazo" checked>
+                    <div class="addon-info">
+                      <strong>Lazo o Pañuelo de regalo</strong>
+                      <span>GRATIS</span>
+                    </div>
+                  </label>
+
+                  <label class="addon-card">
+                    <input type="checkbox" name="addon-option" value="perfume">
+                    <div class="addon-info">
+                      <strong>Perfume Natural Vainilla</strong>
+                      <span>+$2.000</span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 3: DATE & SCHEDULE SELECTION -->
+            <div class="form-step" id="step-content-3">
+              <div class="step-heading">
+                <h3><i class="fa-solid fa-calendar-days"></i> Paso 3: Elige la Fecha y Turno Horario</h3>
+                <p>Selecciona tu día preferido y el turno que mejor te acomode.</p>
+              </div>
+
+              <div class="schedule-grid">
+                <div class="form-group">
+                  <label class="form-label" for="booking-date"><i class="fa-solid fa-calendar"></i> Fecha de la Cita:</label>
+                  <div class="select-wrapper">
+                    <input type="date" id="booking-date" style="width: 100%; padding: 0.9rem; border-radius: var(--radius-md); border: 2px solid var(--border-color); font-family: inherit; font-size: 1rem;">
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label"><i class="fa-solid fa-clock"></i> Horarios Disponibles:</label>
+                  <div class="time-slots" id="time-slots-container">
+                    <!-- Populated dynamically via JS -->
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 4: CUSTOMER DETAILS & REVIEW -->
+            <div class="form-step" id="step-content-4">
+              <div class="step-heading">
+                <h3><i class="fa-solid fa-user-check"></i> Paso 4: Datos de Contacto y Confirmación</h3>
+                <p>Ingresa tus datos para enviarte el recordatorio de la cita.</p>
+              </div>
+
+              <form id="booking-form">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem;">
+                  <div class="form-group">
+                    <label class="form-label" for="owner-name">Tu Nombre y Apellidos *</label>
+                    <input type="text" id="owner-name" required placeholder="Ej. María García" style="width: 100%; padding: 0.9rem; border-radius: var(--radius-md); border: 2px solid var(--border-color); font-size: 1rem;">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="owner-phone">Teléfono Móvil (WhatsApp) *</label>
+                    <input type="tel" id="owner-phone" required placeholder="Ej. 612 345 678" style="width: 100%; padding: 0.9rem; border-radius: var(--radius-md); border: 2px solid var(--border-color); font-size: 1rem;">
+                  </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem;">
+                  <div class="form-group">
+                    <label class="form-label" for="dog-name">Nombre de tu Perro *</label>
+                    <input type="text" id="dog-name" required placeholder="Ej. Toby / Bella" style="width: 100%; padding: 0.9rem; border-radius: var(--radius-md); border: 2px solid var(--border-color); font-size: 1rem;">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="owner-email">Correo Electrónico (Opcional)</label>
+                    <input type="email" id="owner-email" placeholder="maria@ejemplo.com" style="width: 100%; padding: 0.9rem; border-radius: var(--radius-md); border: 2px solid var(--border-color); font-size: 1rem;">
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="owner-notes">Notas adicionales o alergias del perro:</label>
+                  <textarea id="owner-notes" rows="3" placeholder="Ej. Tiene alergia a perfumes fuertes, o es delicado con las orejas..." style="width: 100%; padding: 0.9rem; border-radius: var(--radius-md); border: 2px solid var(--border-color); font-family: inherit; font-size: 0.95rem;"></textarea>
+                </div>
+              </form>
+            </div>
+
+            <!-- Navigation Buttons Bottom -->
+            <div class="step-actions">
+              <button type="button" class="btn btn-outline" id="btn-prev-step" style="visibility: hidden;">
+                <i class="fa-solid fa-arrow-left"></i> Anterior
+              </button>
+
+              <button type="button" class="btn btn-primary" id="btn-next-step">
+                Siguiente <i class="fa-solid fa-arrow-right"></i>
+              </button>
+
+              <button type="submit" form="booking-form" class="btn btn-primary" id="btn-submit-booking" style="display: none;">
+                <i class="fa-solid fa-check-circle"></i> Confirmar y Reservar Cita
+              </button>
+            </div>
+          </div>
+
+          <!-- SIDEBAR LIVE ESTIMATOR SUMMARY -->
+          <aside class="selector-summary-sidebar">
+            <div>
+              <div class="summary-card-title">
+                <i class="fa-solid fa-receipt"></i> Resumen en Vivo
+              </div>
+
+              <ul class="summary-detail-list">
+                <li class="summary-detail-item">
+                  <span class="label"><i class="fa-solid fa-dog"></i> Raza:</span>
+                  <span class="val" id="summary-breed">Caniche</span>
+                </li>
+                <li class="summary-detail-item">
+                  <span class="label"><i class="fa-solid fa-weight-scale"></i> Tamaño:</span>
+                  <span class="val" id="summary-size">Pequeño (<8kg)</span>
+                </li>
+                <li class="summary-detail-item">
+                  <span class="label"><i class="fa-solid fa-scissors"></i> Manto:</span>
+                  <span class="val" id="summary-hair">Rizado / Afro</span>
+                </li>
+                <li class="summary-detail-item">
+                  <span class="label"><i class="fa-solid fa-star"></i> Servicio:</span>
+                  <span class="val" id="summary-service">Estilo Osito</span>
+                </li>
+              </ul>
+
+              <div class="summary-badges" id="summary-badges">
+                <!-- Dynamic Chips -->
+              </div>
+            </div>
+
+            <div class="price-box">
+              <div class="price-box-label">Precio Estimado Total</div>
+              <div class="price-box-amount" id="summary-price">$33.000 CLP</div>
+              <div class="price-box-time">
+                <i class="fa-solid fa-stopwatch"></i> <span id="summary-time">85 min approx.</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SHOWCASE GALLERY / STYLES SECTION
+       ========================================================================== -->
+  <section class="gallery-section" id="galeria">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-tag"><i class="fa-solid fa-camera"></i> Galería de Transformaciones</span>
+        <h2 class="section-title">Estilos de Corte Populares</h2>
+        <p class="section-subtitle">Echa un vistazo a los acabados de nuestros peluqueros certificados.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-card">
+          <div class="gallery-img-wrap">
+            <img src="assets/style_teddy_bear.png" alt="Corte Estilo Osito Caniche">
+          </div>
+          <div class="gallery-content">
+            <span class="gallery-tag">Especialidad</span>
+            <h3 class="gallery-title">Estilo Osito (Teddy Bear)</h3>
+            <p class="gallery-desc">Corte dulce redondeado en rostro y patas esponjosas a tijera. Ideal para Caniche, Maltés y Shih Tzu.</p>
+          </div>
+        </div>
+
+        <div class="gallery-card">
+          <div class="gallery-img-wrap">
+            <img src="assets/style_spa_bath.png" alt="Baño Spa canino">
+          </div>
+          <div class="gallery-content">
+            <span class="gallery-tag">Bienestar</span>
+            <h3 class="gallery-title">Baño Spa & Hidratación</h3>
+            <p class="gallery-desc">Tratamiento con burbujas relajantes, champú dermoprotector y bálsamo para almohadillas.</p>
+          </div>
+        </div>
+
+        <div class="gallery-card">
+          <div class="gallery-img-wrap">
+            <img src="assets/hero_dog_spa.png" alt="Arreglo de Raza Golden">
+          </div>
+          <div class="gallery-content">
+            <span class="gallery-tag">Anti-muda</span>
+            <h3 class="gallery-title">Deslanado & Perfilado</h3>
+            <p class="gallery-desc">Eliminación de subpelo muerto sin cortar la capa de protección natural de perros de doble manto.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       REVIEWS / TESTIMONIALS SECTION
+       ========================================================================== -->
+  <section class="reviews-section" id="opiniones">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-tag"><i class="fa-solid fa-heart"></i> Opiniones Reales</span>
+        <h2 class="section-title">Lo que dicen nuestros clientes</h2>
+        <p class="section-subtitle">Familias de peludos que confían en Kaiken Spa cada mes.</p>
+      </div>
+
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="review-text">"El seleccionador dinámico es una maravilla. Sabía exactamente cuánto me saldría el corte de mi Caniche antes de ir y el trato con él fue super cariñoso."</p>
+          <div class="review-user">
+            <div class="user-avatar">CL</div>
+            <div class="user-info">
+              <strong>Carmen López</strong>
+              <span>Mamá de Milo (Caniche Toy)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="review-text">"Mi Golden soltaba toneladas de pelo en casa. Hicimos el servicio de Deslanado Profundo y la diferencia en su manto es espectacular."</p>
+          <div class="review-user">
+            <div class="user-avatar">JR</div>
+            <div class="user-info">
+              <strong>Javier Ramírez</strong>
+              <span>Papá de Bruno (Golden Retriever)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="review-text">"Mi perrita es muy miedosa con los secadores y en Kaiken Spa tuvieron una paciencia infinita. Salió feliz, oliendo a gloria y guapísima."</p>
+          <div class="review-user">
+            <div class="user-avatar">AM</div>
+            <div class="user-info">
+              <strong>Ana Mendoza</strong>
+              <span>Mamá de Luna (Yorkshire)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       BOOKING CONFIRMATION MODAL (DIGITAL TICKET PASS)
+       ========================================================================== -->
+  <div class="modal-overlay" id="ticket-modal-overlay">
+    <div class="ticket-modal">
+      <div class="ticket-header">
+        <div class="ticket-success-icon">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <h3>¡Cita Reservada con Éxito!</h3>
+        <p>Tu comprobante digital de reserva en Kaiken Spa</p>
+      </div>
+
+      <div class="ticket-body">
+        <div class="ticket-code">
+          <span>Código de Confirmación</span>
+          <strong id="ticket-code">KAI-98412</strong>
+        </div>
+
+        <div class="ticket-details">
+          <div class="ticket-row">
+            <span>Peludo:</span>
+            <strong id="ticket-dog-name">Milo (Caniche)</strong>
+          </div>
+          <div class="ticket-row">
+            <span>Titular:</span>
+            <strong id="ticket-owner">Carmen López</strong>
+          </div>
+          <div class="ticket-row">
+            <span>Servicio:</span>
+            <strong id="ticket-service">Estilo Osito (Teddy Bear)</strong>
+          </div>
+          <div class="ticket-row">
+            <span>Fecha y Hora:</span>
+            <strong id="ticket-datetime">2026-08-28 a las 11:00 AM</strong>
+          </div>
+          <div class="ticket-row">
+            <span>Tiempo Estimado:</span>
+            <strong id="ticket-duration">85 minutos</strong>
+          </div>
+          <div class="ticket-row" style="font-size: 1.1rem; padding-top: 0.5rem;">
+            <span>Total Estimado:</span>
+            <strong id="ticket-price" style="color: var(--accent);">$33.000 CLP</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="ticket-footer">
+        <a href="#" id="btn-whatsapp-confirm" target="_blank" class="btn btn-primary btn-sm" style="flex: 1;">
+          <i class="fa-brands fa-whatsapp"></i> Enviar por WhatsApp
+        </a>
+        <button type="button" id="btn-print-ticket" class="btn btn-outline btn-sm">
+          <i class="fa-solid fa-print"></i>
+        </button>
+        <button type="button" id="btn-close-modal" class="btn btn-secondary btn-sm">
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">
+            <img src="assets/logo_kaiken.svg" alt="Kaikén Pet Center Logo" class="footer-logo-svg">
+          </div>
+          <p class="footer-about">
+            Peluquería canina y spa de estética integral. Cuidamos la salud, manto y bienestar de tu mascota con dedicación y las mejores técnicas profesionales.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Enlaces Rápidos</h4>
+          <ul class="footer-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#selector-corte">Seleccionador de Cortes</a></li>
+            <li><a href="#galeria">Galería de Trabajos</a></li>
+            <li><a href="#opiniones">Opiniones</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Horario Spa</h4>
+          <ul class="footer-links">
+            <li>Lunes - Viernes: 09:00 - 20:00</li>
+            <li>Sábados: 09:00 - 14:00</li>
+            <li>Domingos: Cerrado</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Contacto</h4>
+          <ul class="footer-links">
+            <li><i class="fa-solid fa-location-dot" style="color: var(--accent);"></i> Av. Principal de la Peluquería 42</li>
+            <li><i class="fa-solid fa-phone" style="color: var(--accent);"></i> +34 600 000 000</li>
+            <li><i class="fa-solid fa-envelope" style="color: var(--accent);"></i> citas@kaikenspa.com</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Kaiken Spa & Peluquería Canina. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Application JS Engine -->
+  <script src="app.js"></script>
+</body>
+</html>
