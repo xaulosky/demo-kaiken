@@ -395,59 +395,98 @@
             <div class="form-step" id="step-content-3">
               <div class="step-heading">
                 <h3><i class="fa-solid fa-calendar-days"></i> Paso 3: Elige la Fecha y Turno Horario</h3>
-                <p>Selecciona tu día preferido y el turno que mejor te acomode.</p>
+                <p>Selecciona tu día preferido y el turno que mejor te acomode para tu peludo.</p>
               </div>
 
               <div class="schedule-grid">
+                <!-- Date Picker & Quick Chips -->
                 <div class="form-group">
                   <label class="form-label" for="booking-date"><i class="fa-solid fa-calendar"></i> Fecha de la Cita:</label>
-                  <div class="select-wrapper">
-                    <input type="date" id="booking-date" style="width: 100%; padding: 0.9rem; border-radius: var(--radius-md); border: 2px solid var(--border-color); font-family: inherit; font-size: 1rem;">
+                  
+                  <!-- Quick Date Selector Chips for Mobile -->
+                  <div class="quick-date-chips" id="quick-date-chips">
+                    <button type="button" class="date-chip active" data-offset="0"><i class="fa-solid fa-sun"></i> Hoy</button>
+                    <button type="button" class="date-chip" data-offset="1"><i class="fa-solid fa-calendar-day"></i> Mañana</button>
+                    <button type="button" class="date-chip" data-offset="2"><i class="fa-solid fa-calendar-plus"></i> Pasado M.</button>
+                  </div>
+
+                  <div class="select-wrapper date-input-wrapper">
+                    <input type="date" id="booking-date" class="responsive-input">
                   </div>
                 </div>
 
+                <!-- AM / PM Time Slots -->
                 <div class="form-group">
-                  <label class="form-label"><i class="fa-solid fa-clock"></i> Horarios Disponibles:</label>
-                  <div class="time-slots" id="time-slots-container">
+                  <label class="form-label"><i class="fa-solid fa-clock"></i> Turnos Disponibles:</label>
+                  
+                  <div class="time-section-title"><i class="fa-solid fa-sun" style="color: #f59e0b;"></i> Turno Mañana</div>
+                  <div class="time-slots" id="time-slots-am">
+                    <!-- Populated dynamically via JS -->
+                  </div>
+
+                  <div class="time-section-title" style="margin-top: 1rem;"><i class="fa-solid fa-moon" style="color: #8b5cf6;"></i> Turno Tarde</div>
+                  <div class="time-slots" id="time-slots-pm">
                     <!-- Populated dynamically via JS -->
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- STEP 4: CUSTOMER DETAILS & REVIEW -->
+            <!-- STEP 4: CUSTOMER DETAILS & FINAL REVIEW -->
             <div class="form-step" id="step-content-4">
               <div class="step-heading">
-                <h3><i class="fa-solid fa-user-check"></i> Paso 4: Datos de Contacto y Confirmación</h3>
-                <p>Ingresa tus datos para enviarte el recordatorio de la cita.</p>
+                <h3><i class="fa-solid fa-user-check"></i> Paso 4: Datos del Titular y Confirmación</h3>
+                <p>Revisa la información de la cita e ingresa tus datos de contacto.</p>
+              </div>
+
+              <!-- Booking Final Summary Preview Box -->
+              <div class="final-review-card">
+                <div class="review-card-header">
+                  <div class="review-dog-icon"><i class="fa-solid fa-dog"></i></div>
+                  <div>
+                    <strong id="review-dog-title">Milo (Caniche)</strong>
+                    <span id="review-service-title">Estilo Osito (Teddy Bear)</span>
+                  </div>
+                </div>
+                <div class="review-card-details">
+                  <div class="review-detail-item">
+                    <i class="fa-solid fa-calendar"></i> <span id="review-date-val">Hoy</span>
+                  </div>
+                  <div class="review-detail-item">
+                    <i class="fa-solid fa-clock"></i> <span id="review-time-val">11:00 AM</span>
+                  </div>
+                  <div class="review-detail-item price">
+                    <i class="fa-solid fa-tag"></i> <span id="review-price-val">$33.000 CLP</span>
+                  </div>
+                </div>
               </div>
 
               <form id="booking-form">
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem;">
+                <div class="form-row-2col">
                   <div class="form-group">
-                    <label class="form-label" for="owner-name">Tu Nombre y Apellidos *</label>
-                    <input type="text" id="owner-name" required placeholder="Ej. María García" style="width: 100%; padding: 0.9rem; border-radius: var(--radius-md); border: 2px solid var(--border-color); font-size: 1rem;">
+                    <label class="form-label" for="owner-name"><i class="fa-solid fa-user"></i> Tu Nombre y Apellidos *</label>
+                    <input type="text" id="owner-name" class="responsive-input" required placeholder="Ej. María García">
                   </div>
                   <div class="form-group">
-                    <label class="form-label" for="owner-phone">Teléfono Móvil (WhatsApp) *</label>
-                    <input type="tel" id="owner-phone" required placeholder="Ej. 612 345 678" style="width: 100%; padding: 0.9rem; border-radius: var(--radius-md); border: 2px solid var(--border-color); font-size: 1rem;">
+                    <label class="form-label" for="owner-phone"><i class="fa-solid fa-phone"></i> Teléfono Móvil (WhatsApp) *</label>
+                    <input type="tel" id="owner-phone" class="responsive-input" required placeholder="Ej. +56 9 1234 5678">
                   </div>
                 </div>
 
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem;">
+                <div class="form-row-2col">
                   <div class="form-group">
-                    <label class="form-label" for="dog-name">Nombre de tu Perro *</label>
-                    <input type="text" id="dog-name" required placeholder="Ej. Toby / Bella" style="width: 100%; padding: 0.9rem; border-radius: var(--radius-md); border: 2px solid var(--border-color); font-size: 1rem;">
+                    <label class="form-label" for="dog-name"><i class="fa-solid fa-paw"></i> Nombre de tu Mascota *</label>
+                    <input type="text" id="dog-name" class="responsive-input" required placeholder="Ej. Toby / Bella">
                   </div>
                   <div class="form-group">
-                    <label class="form-label" for="owner-email">Correo Electrónico (Opcional)</label>
-                    <input type="email" id="owner-email" placeholder="maria@ejemplo.com" style="width: 100%; padding: 0.9rem; border-radius: var(--radius-md); border: 2px solid var(--border-color); font-size: 1rem;">
+                    <label class="form-label" for="owner-email"><i class="fa-solid fa-envelope"></i> Correo Electrónico (Opcional)</label>
+                    <input type="email" id="owner-email" class="responsive-input" placeholder="maria@ejemplo.cl">
                   </div>
                 </div>
 
                 <div class="form-group">
-                  <label class="form-label" for="owner-notes">Notas adicionales o alergias del perro:</label>
-                  <textarea id="owner-notes" rows="3" placeholder="Ej. Tiene alergia a perfumes fuertes, o es delicado con las orejas..." style="width: 100%; padding: 0.9rem; border-radius: var(--radius-md); border: 2px solid var(--border-color); font-family: inherit; font-size: 0.95rem;"></textarea>
+                  <label class="form-label" for="owner-notes"><i class="fa-solid fa-comment-dots"></i> Notas o alergias del perro:</label>
+                  <textarea id="owner-notes" rows="3" class="responsive-input" placeholder="Ej. Sensible en las patas traseras, prefiere trato suave..."></textarea>
                 </div>
               </form>
             </div>

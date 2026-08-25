@@ -110,7 +110,7 @@ function initBreedSelect() {
   breedSelect.value = state.dogBreed;
 }
 
-// Set Minimum Booking Date
+// Set Minimum Booking Date & Quick Date Chips
 function initDateInput() {
   const dateInput = document.getElementById("booking-date");
   if (!dateInput) return;
@@ -124,6 +124,28 @@ function initDateInput() {
   dateInput.min = minDate;
   dateInput.value = minDate;
   state.bookingDate = minDate;
+
+  // Bind Quick Date Chips
+  document.querySelectorAll(".date-chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      document.querySelectorAll(".date-chip").forEach(c => c.classList.remove("active"));
+      chip.classList.add("active");
+
+      const offsetDays = parseInt(chip.dataset.offset || "0", 10);
+      const targetDate = new Date();
+      targetDate.setDate(targetDate.getDate() + offsetDays);
+
+      const y = targetDate.getFullYear();
+      const m = String(targetDate.getMonth() + 1).padStart(2, '0');
+      const d = String(targetDate.getDate()).padStart(2, '0');
+      const formattedStr = `${y}-${m}-${d}`;
+
+      dateInput.value = formattedStr;
+      state.bookingDate = formattedStr;
+      generateTimeSlots(formattedStr);
+      updateCalculation();
+    });
+  });
 
   generateTimeSlots(minDate);
 }
@@ -383,6 +405,19 @@ function updateCalculation() {
   if (mobilePrice) mobilePrice.textContent = `${formatCLP(totalPrice)} CLP`;
   if (mobileTime) mobileTime.innerHTML = `<i class="fa-solid fa-clock"></i> ${totalTime} min`;
 
+  // Update Step 4 Final Review Card
+  const revDog = document.getElementById("review-dog-title");
+  const revService = document.getElementById("review-service-title");
+  const revDate = document.getElementById("review-date-val");
+  const revTime = document.getElementById("review-time-val");
+  const revPrice = document.getElementById("review-price-val");
+
+  if (revDog) revDog.textContent = `${state.dogBreed} (${state.dogWeight} kg)`;
+  if (revService) revService.textContent = serviceData.name;
+  if (revDate) revDate.textContent = state.bookingDate;
+  if (revTime) revTime.textContent = state.bookingTime;
+  if (revPrice) revPrice.textContent = `${formatCLP(totalPrice)} CLP`;
+
   // Render Badges Summary
   const badgesContainer = document.getElementById("summary-badges");
   if (badgesContainer) {
@@ -406,45 +441,56 @@ function updateCalculation() {
   }
 }
 
-// Generate Available Time Slots
+// Generate Available Time Slots (AM / PM Split)
 function generateTimeSlots(dateStr) {
-  const container = document.getElementById("time-slots-container");
-  if (!container) return;
+  const amContainer = document.getElementById("time-slots-am");
+  const pmContainer = document.getElementById("time-slots-pm");
+  if (!amContainer || !pmContainer) return;
 
-  container.innerHTML = "";
-  const slots = [
+  amContainer.innerHTML = "";
+  pmContainer.innerHTML = "";
+
+  const amSlots = [
     { time: "09:30 AM", available: true },
     { time: "11:00 AM", available: true },
-    { time: "12:30 PM", available: false },
+    { time: "12:30 PM", available: false }
+  ];
+
+  const pmSlots = [
     { time: "04:00 PM", available: true },
     { time: "05:30 PM", available: true },
     { time: "07:00 PM", available: true }
   ];
 
-  slots.forEach(slot => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = `time-slot-btn ${slot.available ? '' : 'disabled'} ${state.bookingTime === slot.time ? 'selected' : ''}`;
-    btn.textContent = slot.time;
+  const renderSlotsGroup = (slots, container) => {
+    slots.forEach(slot => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `time-slot-btn ${slot.available ? '' : 'disabled'} ${state.bookingTime === slot.time ? 'selected' : ''}`;
+      btn.innerHTML = `<i class="fa-solid fa-clock" style="font-size: 0.8rem; margin-right: 0.3rem;"></i> ${slot.time}`;
 
-    if (slot.available) {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".time-slot-btn").forEach(b => b.classList.remove("selected"));
-        btn.classList.add("selected");
-        state.bookingTime = slot.time;
-        updateCalculation();
-      });
-    } else {
-      btn.disabled = true;
-    }
+      if (slot.available) {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".time-slot-btn").forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          state.bookingTime = slot.time;
+          updateCalculation();
+        });
+      } else {
+        btn.disabled = true;
+      }
 
-    container.appendChild(btn);
-  });
+      container.appendChild(btn);
+    });
+  };
 
-  const firstAvailable = slots.find(s => s.available);
-  if (firstAvailable && !state.bookingTime) {
-    state.bookingTime = firstAvailable.time;
-    const firstBtn = container.querySelector(".time-slot-btn:not(.disabled)");
+  renderSlotsGroup(amSlots, amContainer);
+  renderSlotsGroup(pmSlots, pmContainer);
+
+  const allAvailable = [...amSlots, ...pmSlots].filter(s => s.available);
+  if (allAvailable.length > 0 && !state.bookingTime) {
+    state.bookingTime = allAvailable[0].time;
+    const firstBtn = document.querySelector(".time-slot-btn:not(.disabled)");
     if (firstBtn) firstBtn.classList.add("selected");
   }
 }
