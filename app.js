@@ -241,9 +241,43 @@ function bindEvents() {
     });
   }
 
+  // Mobile Menu Toggle
+  const mobileToggle = document.getElementById("mobile-menu-toggle");
+  const navMenu = document.getElementById("nav-links-menu");
+
+  if (mobileToggle && navMenu) {
+    mobileToggle.addEventListener("click", () => {
+      navMenu.classList.toggle("open");
+      const icon = mobileToggle.querySelector("i");
+      if (icon) {
+        icon.classList.toggle("fa-bars");
+        icon.classList.toggle("fa-xmark");
+      }
+    });
+
+    // Close menu when clicking nav links
+    document.querySelectorAll(".nav-item-link").forEach(link => {
+      link.addEventListener("click", () => {
+        navMenu.classList.remove("open");
+        const icon = mobileToggle.querySelector("i");
+        if (icon) {
+          icon.classList.add("fa-bars");
+          icon.classList.remove("fa-xmark");
+        }
+      });
+    });
+  }
+
   // Next / Prev Buttons
   document.getElementById("btn-next-step")?.addEventListener("click", nextStep);
   document.getElementById("btn-prev-step")?.addEventListener("click", prevStep);
+  document.getElementById("btn-mobile-next")?.addEventListener("click", () => {
+    if (state.currentStep === 4) {
+      document.getElementById("booking-form")?.requestSubmit();
+    } else {
+      nextStep();
+    }
+  });
 
   // Form Submit
   document.getElementById("booking-form")?.addEventListener("submit", handleBookingSubmit);
@@ -342,6 +376,12 @@ function updateCalculation() {
   document.getElementById("summary-service").textContent = serviceData.name;
   document.getElementById("summary-price").textContent = `${formatCLP(totalPrice)} CLP`;
   document.getElementById("summary-time").textContent = `${totalTime} min approx.`;
+
+  // Update Mobile Sticky Bottom Bar
+  const mobilePrice = document.getElementById("mobile-sticky-price");
+  const mobileTime = document.getElementById("mobile-sticky-time");
+  if (mobilePrice) mobilePrice.textContent = `${formatCLP(totalPrice)} CLP`;
+  if (mobileTime) mobileTime.innerHTML = `<i class="fa-solid fa-clock"></i> ${totalTime} min`;
 
   // Render Badges Summary
   const badgesContainer = document.getElementById("summary-badges");
@@ -458,15 +498,18 @@ function renderStep() {
   const prevBtn = document.getElementById("btn-prev-step");
   const nextBtn = document.getElementById("btn-next-step");
   const submitBtn = document.getElementById("btn-submit-booking");
+  const mobileNextBtn = document.getElementById("btn-mobile-next");
 
   if (prevBtn) prevBtn.style.visibility = state.currentStep === 1 ? "hidden" : "visible";
 
   if (state.currentStep === 4) {
     if (nextBtn) nextBtn.style.display = "none";
     if (submitBtn) submitBtn.style.display = "inline-flex";
+    if (mobileNextBtn) mobileNextBtn.innerHTML = `<i class="fa-solid fa-check"></i> Reservar`;
   } else {
     if (nextBtn) nextBtn.style.display = "inline-flex";
     if (submitBtn) submitBtn.style.display = "none";
+    if (mobileNextBtn) mobileNextBtn.innerHTML = `Siguiente <i class="fa-solid fa-arrow-right"></i>`;
   }
 
   const selectorEl = document.getElementById("selector-corte");

@@ -28,19 +28,19 @@
         <img src="assets/logo_kaiken.svg" alt="Kaikén Pet Center Logo" class="logo-svg-img">
       </a>
 
-      <ul class="nav-links">
-        <li><a href="#inicio" class="active">Inicio</a></li>
-        <li><a href="#selector-corte">Seleccionador de Corte</a></li>
-        <li><a href="#servicios">Servicios</a></li>
-        <li><a href="#galeria">Estilos</a></li>
-        <li><a href="#opiniones">Opiniones</a></li>
+      <ul class="nav-links" id="nav-links-menu">
+        <li><a href="#inicio" class="active nav-item-link">Inicio</a></li>
+        <li><a href="#selector-corte" class="nav-item-link">Seleccionador de Corte</a></li>
+        <li><a href="#servicios" class="nav-item-link">Servicios</a></li>
+        <li><a href="#galeria" class="nav-item-link">Estilos</a></li>
+        <li><a href="#opiniones" class="nav-item-link">Opiniones</a></li>
       </ul>
 
       <div class="nav-cta">
         <a href="#selector-corte" class="btn btn-primary btn-sm">
           <i class="fa-solid fa-scissors"></i> Diseñar Corte
         </a>
-        <button class="mobile-toggle" aria-label="Abrir Menú">
+        <button class="mobile-toggle" id="mobile-menu-toggle" aria-label="Abrir Menú">
           <i class="fa-solid fa-bars"></i>
         </button>
       </div>
@@ -511,6 +511,18 @@
       </div>
     </div>
   </section>
+
+  <!-- Mobile Sticky Bottom Price Bar -->
+  <div class="mobile-sticky-bar" id="mobile-sticky-bar">
+    <div class="mobile-sticky-info">
+      <span class="mobile-sticky-label">Estimado:</span>
+      <strong class="mobile-sticky-price" id="mobile-sticky-price">$33.000 CLP</strong>
+      <span class="mobile-sticky-time" id="mobile-sticky-time"><i class="fa-solid fa-clock"></i> 85 min</span>
+    </div>
+    <button type="button" class="btn btn-primary btn-sm" id="btn-mobile-next">
+      Siguiente <i class="fa-solid fa-arrow-right"></i>
+    </button>
+  </div>
 
   <!-- ==========================================================================
        SHOWCASE GALLERY / STYLES SECTION
