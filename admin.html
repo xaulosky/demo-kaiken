@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kaikén Pet Center | Panel de Administración, POS & Manual de Componentes</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Main CSS (Includes Customer Site + Admin Dashboard System) -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin-layout">
+
+  <!-- ==========================================================================
+       SIDEBAR NAVIGATION
+       ========================================================================== -->
+  <aside class="admin-sidebar">
+    <div>
+      <div class="sidebar-brand">
+        <a href="index.html">
+          <img src="assets/logo_kaiken.svg" alt="Kaikén Pet Center" class="sidebar-logo">
+        </a>
+      </div>
+
+      <nav class="sidebar-menu">
+        <div class="menu-label">Gestión Principal</div>
+        <a href="#" class="sidebar-item active" data-tab="tab-dashboard">
+          <i class="fa-solid fa-chart-pie"></i>
+          <span>Dashboard & Agenda</span>
+          <span class="badge-count">12</span>
+        </a>
+
+        <a href="#" class="sidebar-item" data-tab="tab-pos">
+          <i class="fa-solid fa-cash-register"></i>
+          <span>Punto de Venta POS</span>
+        </a>
+
+        <a href="#" class="sidebar-item" data-tab="tab-storybook">
+          <i class="fa-solid fa-book-bookmark"></i>
+          <span>Manual UI Storybook</span>
+        </a>
+
+        <div class="menu-label">Directorio Peluquería</div>
+        <a href="index.html" class="sidebar-item" target="_blank">
+          <i class="fa-solid fa-store"></i>
+          <span>Ver Web Pública</span>
+        </a>
+        <a href="#" class="sidebar-item">
+          <i class="fa-solid fa-dog"></i>
+          <span>Pacientes (Perros)</span>
+        </a>
+        <a href="#" class="sidebar-item">
+          <i class="fa-solid fa-users"></i>
+          <span>Clientes / Dueños</span>
+        </a>
+        <a href="#" class="sidebar-item">
+          <i class="fa-solid fa-scissors"></i>
+          <span>Estaciones Peluquería</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="sidebar-user-footer">
+      <div class="user-avatar-circle">KP</div>
+      <div class="user-info">
+        <strong style="color:white; font-size:0.9rem; display:block;">Kaikén Admin</strong>
+        <span style="color:#94a3b8; font-size:0.75rem;">Sucursal Providencia</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==========================================================================
+       MAIN CONTENT CANVAS
+       ========================================================================== -->
+  <main class="admin-main">
+    <!-- Topbar -->
+    <header class="admin-topbar">
+      <div class="topbar-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Buscar cita, perro, cliente o WhatsApp...">
+      </div>
+
+      <div class="topbar-actions">
+        <select class="branch-select">
+          <option value="providencia">📍 Sucursal Providencia</option>
+          <option value="santiago">📍 Sucursal Santiago Centro</option>
+        </select>
+
+        <button class="btn btn-accent btn-sm" id="btn-quick-new">
+          <i class="fa-solid fa-plus"></i> Nueva Reserva / Venta
+        </button>
+
+        <button class="btn btn-outline btn-sm" style="border-radius:50%; width:40px; height:40px; padding:0;">
+          <i class="fa-solid fa-bell"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Admin Content Area -->
+    <div class="admin-content">
+
+      <!-- Navigation Tabs -->
+      <div class="dashboard-tabs-nav">
+        <button class="tab-btn active" data-tab="tab-dashboard">
+          <i class="fa-solid fa-calendar-days"></i> Agenda & Citas (Multivista)
+        </button>
+        <button class="tab-btn" data-tab="tab-pos">
+          <i class="fa-solid fa-cash-register"></i> Punto de Venta POS & Cobro
+        </button>
+        <button class="tab-btn" data-tab="tab-storybook">
+          <i class="fa-solid fa-swatchbook"></i> Manual de Componentes UI Kit
+        </button>
+      </div>
+
+      <!-- ======================================================================
+           TAB 1: DASHBOARD KPI & AGENDA MULTIVISTA (DIARIA, SEMANAL, MENSUAL)
+           ====================================================================== -->
+      <div class="agenda-view-panel active" id="tab-dashboard">
+        <!-- KPI Cards -->
+        <div class="kpi-card-grid">
+          <div class="kpi-card">
+            <div class="kpi-icon-box green"><i class="fa-solid fa-sack-dollar"></i></div>
+            <div class="kpi-data">
+              <span>Ingresos de Hoy</span>
+              <strong>$385.000 CLP</strong>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-icon-box blue"><i class="fa-solid fa-calendar-check"></i></div>
+            <div class="kpi-data">
+              <span>Citas Agendadas</span>
+              <strong>16 Atenciones</strong>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-icon-box purple"><i class="fa-solid fa-scissors"></i></div>
+            <div class="kpi-data">
+              <span>En Peluquería</span>
+              <strong>4 En Proceso</strong>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-icon-box amber"><i class="fa-solid fa-chart-line"></i></div>
+            <div class="kpi-data">
+              <span>Tasa Ocupación</span>
+              <strong>92% Capacidad</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Agenda Header Control Bar -->
+        <div class="agenda-header-bar">
+          <div class="date-navigator">
+            <button class="btn btn-outline btn-sm" id="btn-agenda-prev"><i class="fa-solid fa-chevron-left"></i></button>
+            <button class="btn btn-outline btn-sm" id="btn-agenda-today">Hoy</button>
+            <button class="btn btn-outline btn-sm" id="btn-agenda-next"><i class="fa-solid fa-chevron-right"></i></button>
+            <h2 class="section-title" style="font-size: 1.25rem; margin:0;" id="agenda-date-display">Miércoles, 26 de Agosto 2026</h2>
+          </div>
+
+          <!-- Mode Selector (Día, Semana, Mes, Lista) -->
+          <div class="view-mode-toggle">
+            <button class="view-btn active" data-mode="daily">Vista Diaria</button>
+            <button class="view-btn" data-mode="weekly">Vista Semanal</button>
+            <button class="view-btn" data-mode="monthly">Vista Mensual</button>
+            <button class="view-btn" data-mode="list">Lista / Tabla</button>
+          </div>
+        </div>
+
+        <!-- VISTA DIARIA POR ESTACIÓN / PELUQUERO -->
+        <div class="agenda-subpanel active" id="mode-daily">
+          <div class="agenda-daily-grid">
+            <div class="time-scale-col">
+              <div class="time-scale-header">Hora</div>
+              <div class="time-scale-slot">09:00 AM</div>
+              <div class="time-scale-slot">10:30 AM</div>
+              <div class="time-scale-slot">12:00 PM</div>
+              <div class="time-scale-slot">04:00 PM</div>
+              <div class="time-scale-slot">05:30 PM</div>
+            </div>
+
+            <!-- Estación 1: Carlos M. -->
+            <div class="groomer-col">
+              <div class="groomer-header">
+                <div class="groomer-avatar">C</div>
+                <div>
+                  <strong>Carlos M.</strong>
+                  <span>Especialista Tijera</span>
+                </div>
+              </div>
+
+              <!-- Bloque Cita 1 -->
+              <div class="appointment-block status-in-progress" style="top: 70px; height: 110px;">
+                <div class="appointment-header-row">
+                  <span class="status-pill purple">En Peluquería</span>
+                  <strong style="color:var(--accent); font-size:0.85rem;">$33.000 CLP</strong>
+                </div>
+                <strong class="pet-name">Milo (Caniche Toy)</strong>
+                <span class="owner-info"><i class="fa-solid fa-user"></i> Carmen López</span>
+                <span class="service-info"><i class="fa-solid fa-scissors"></i> Estilo Osito + Uñas</span>
+              </div>
+
+              <!-- Bloque Cita 2 -->
+              <div class="appointment-block status-confirmed" style="top: 260px; height: 120px;">
+                <div class="appointment-header-row">
+                  <span class="status-pill blue">Confirmada</span>
+                  <strong style="color:var(--accent); font-size:0.85rem;">$28.000 CLP</strong>
+                </div>
+                <strong class="pet-name">Toby (Yorkshire)</strong>
+                <span class="owner-info"><i class="fa-solid fa-user"></i> Pedro Soto</span>
+                <span class="service-info"><i class="fa-solid fa-soap"></i> Corte Completo de Raza</span>
+              </div>
+            </div>
+
+            <!-- Estación 2: Ana R. -->
+            <div class="groomer-col">
+              <div class="groomer-header">
+                <div class="groomer-avatar" style="background:#ec4899;">A</div>
+                <div>
+                  <strong>Ana R.</strong>
+                  <span>Especialista Deslanado</span>
+                </div>
+              </div>
+
+              <div class="appointment-block status-confirmed" style="top: 160px; height: 140px;">
+                <div class="appointment-header-row">
+                  <span class="status-pill blue">Confirmada</span>
+                  <strong style="color:var(--accent); font-size:0.85rem;">$50.000 CLP</strong>
+                </div>
+                <strong class="pet-name">Bruno (Golden Retriever)</strong>
+                <span class="owner-info"><i class="fa-solid fa-user"></i> Javier Ramírez</span>
+                <span class="service-info"><i class="fa-solid fa-wind"></i> Deslanado Profundo + Argán</span>
+              </div>
+            </div>
+
+            <!-- Estación 3: Sofía L. -->
+            <div class="groomer-col">
+              <div class="groomer-header">
+                <div class="groomer-avatar" style="background:#8b5cf6;">S</div>
+                <div>
+                  <strong>Sofía L.</strong>
+                  <span>Stripping & Spa</span>
+                </div>
+              </div>
+
+              <div class="appointment-block status-completed" style="top: 70px; height: 120px;">
+                <div class="appointment-header-row">
+                  <span class="status-pill green">Completada</span>
+                  <strong style="color:var(--accent); font-size:0.85rem;">$43.000 CLP</strong>
+                </div>
+                <strong class="pet-name">Rocky (Schnauzer Mini)</strong>
+                <span class="owner-info"><i class="fa-solid fa-user"></i> Marcela Silva</span>
+                <span class="service-info"><i class="fa-solid fa-hand-sparkles"></i> Stripping Técnico</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VISTA SEMANAL -->
+        <div class="agenda-subpanel" id="mode-weekly" style="display:none;">
+          <div class="weekly-grid">
+            <div class="weekly-day-header">Hora</div>
+            <div class="weekly-day-header">Lun 24</div>
+            <div class="weekly-day-header">Mar 25</div>
+            <div class="weekly-day-header today">Mié 26 (Hoy)</div>
+            <div class="weekly-day-header">Jue 27</div>
+            <div class="weekly-day-header">Vie 28</div>
+            <div class="weekly-day-header">Sáb 29</div>
+            <div class="weekly-day-header">Dom 30</div>
+
+            <div class="weekly-cell" style="background:#f8fafc; font-weight:700; font-size:0.8rem; text-align:center;">09:00 AM</div>
+            <div class="weekly-cell"><span class="status-pill green">2 Citas</span></div>
+            <div class="weekly-cell"><span class="status-pill green">3 Citas</span></div>
+            <div class="weekly-cell" style="background:#fffaf5;"><span class="status-pill purple">3 Citas</span></div>
+            <div class="weekly-cell"><span class="status-pill blue">4 Citas</span></div>
+            <div class="weekly-cell"><span class="status-pill blue">2 Citas</span></div>
+            <div class="weekly-cell"><span class="status-pill blue">5 Citas</span></div>
+            <div class="weekly-cell" style="background:#f1f5f9; color:#94a3b8; font-size:0.75rem; text-align:center;">Cerrado</div>
+          </div>
+        </div>
+
+        <!-- VISTA MENSUAL -->
+        <div class="agenda-subpanel" id="mode-monthly" style="display:none;">
+          <div class="monthly-grid">
+            <div class="monthly-day-cell">
+              <span class="monthly-day-number">1</span>
+              <span class="monthly-event-badge">6 Citas • $180.000</span>
+            </div>
+            <div class="monthly-day-cell">
+              <span class="monthly-day-number">2</span>
+              <span class="monthly-event-badge">8 Citas • $240.000</span>
+            </div>
+            <div class="monthly-day-cell" style="background:#fffaf5; border: 2px solid var(--accent);">
+              <span class="monthly-day-number" style="color:var(--accent);">26 (Hoy)</span>
+              <span class="monthly-event-badge" style="background:var(--accent); color:white;">16 Citas • $385.000</span>
+            </div>
+            <div class="monthly-day-cell">
+              <span class="monthly-day-number">27</span>
+              <span class="monthly-event-badge">10 Reservadas</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================================================
+           TAB 2: PUNTO DE VENTA POS & COBRO
+           ====================================================================== -->
+      <div class="agenda-view-panel" id="tab-pos">
+        <div class="pos-layout">
+          <!-- Catálogo de Servicios y Productos -->
+          <div class="pos-catalog-panel">
+            <h3><i class="fa-solid fa-grid-2"></i> Catálogo Rápido POS</h3>
+            <p class="section-subtitle" style="margin-bottom: 1rem;">Selecciona servicios o productos para agregar al carrito de cobro.</p>
+
+            <div class="pos-catalog-grid">
+              <div class="pos-item-card" data-name="Baño Spa Pequeño" data-price="18000">
+                <div class="pos-item-icon"><i class="fa-solid fa-shower"></i></div>
+                <span class="pos-item-name">Baño Spa Pequeño</span>
+                <span class="pos-item-price">$18.000 CLP</span>
+              </div>
+
+              <div class="pos-item-card" data-name="Estilo Osito" data-price="10000">
+                <div class="pos-item-icon"><i class="fa-solid fa-scissors"></i></div>
+                <span class="pos-item-name">Estilo Osito (Teddy Bear)</span>
+                <span class="pos-item-price">$10.000 CLP</span>
+              </div>
+
+              <div class="pos-item-card" data-name="Deslanado Profundo" data-price="12000">
+                <div class="pos-item-icon"><i class="fa-solid fa-wind"></i></div>
+                <span class="pos-item-name">Deslanado Profundo</span>
+                <span class="pos-item-price">$12.000 CLP</span>
+              </div>
+
+              <div class="pos-item-card" data-name="Corte de Uñas" data-price="4000">
+                <div class="pos-item-icon"><i class="fa-solid fa-paw"></i></div>
+                <span class="pos-item-name">Corte de Uñas</span>
+                <span class="pos-item-price">$4.000 CLP</span>
+              </div>
+
+              <div class="pos-item-card" data-name="Champú Vainilla 250ml" data-price="8500">
+                <div class="pos-item-icon"><i class="fa-solid fa-bottle-droplet"></i></div>
+                <span class="pos-item-name">Champú Vainilla 250ml</span>
+                <span class="pos-item-price">$8.500 CLP</span>
+              </div>
+
+              <div class="pos-item-card" data-name="Perfume Hipoalergénico" data-price="2000">
+                <div class="pos-item-icon"><i class="fa-solid fa-spray-can"></i></div>
+                <span class="pos-item-name">Perfume Hipoalergénico</span>
+                <span class="pos-item-price">$2.000 CLP</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Carrito de Cobro POS -->
+          <div class="pos-cart-panel">
+            <div>
+              <div class="summary-card-title"><i class="fa-solid fa-receipt"></i> Ticket POS #KAI-98412</div>
+
+              <div class="cart-item-row">
+                <div>
+                  <strong>Baño Spa + Estilo Osito</strong>
+                  <span style="font-size:0.75rem; color:#64748b; display:block;">Milo (Caniche Toy)</span>
+                </div>
+                <strong>$33.000 CLP</strong>
+              </div>
+
+              <div class="cart-item-row">
+                <div>
+                  <strong>Corte de Uñas</strong>
+                  <span style="font-size:0.75rem; color:#64748b; display:block;">Adicional</span>
+                </div>
+                <strong>$4.000 CLP</strong>
+              </div>
+
+              <div class="payment-methods-grid">
+                <button type="button" class="payment-btn active"><i class="fa-solid fa-money-bill"></i> Efectivo</button>
+                <button type="button" class="payment-btn"><i class="fa-solid fa-credit-card"></i> Débito</button>
+                <button type="button" class="payment-btn"><i class="fa-solid fa-mobile"></i> Transfer</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="price-box" style="margin-top: 1rem;">
+                <div class="price-box-label">Total a Cobrar</div>
+                <div class="price-box-amount">$37.000 CLP</div>
+              </div>
+
+              <button type="button" class="btn btn-accent btn-block" style="width:100%; margin-top: 1rem;" onclick="alert('¡Pago procesado exitosamente en POS Kaikén!')">
+                <i class="fa-solid fa-print"></i> Cobrar e Imprimir Ticket
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================================================
+           TAB 3: MANUAL DE COMPONENTES STORYBOOK (UI KIT)
+           ====================================================================== -->
+      <div class="agenda-view-panel" id="tab-storybook">
+        <div class="storybook-section">
+          <h2><i class="fa-solid fa-palette"></i> 1. Muestra de Colores & Tokens</h2>
+          <div class="swatch-grid">
+            <div class="color-swatch" style="background:#1c3a35;">Esmeralda #1c3a35</div>
+            <div class="color-swatch" style="background:#d97736;">Terracota #d97736</div>
+            <div class="color-swatch" style="background:#84c7c6; color:#1e293b;">Aqua #84c7c6</div>
+            <div class="color-swatch" style="background:#ea9abf; color:#1e293b;">Pink #ea9abf</div>
+            <div class="color-swatch" style="background:#f0db6e; color:#1e293b;">Yellow #f0db6e</div>
+            <div class="color-swatch" style="background:#122723;">Sidebar #122723</div>
+          </div>
+        </div>
+
+        <div class="storybook-section">
+          <h2><i class="fa-solid fa-tags"></i> 2. Insignias de Estado (Status Pills)</h2>
+          <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:1rem;">
+            <span class="status-pill pending"><i class="fa-solid fa-clock"></i> Pendiente</span>
+            <span class="status-pill confirmed"><i class="fa-solid fa-check"></i> Confirmada</span>
+            <span class="status-pill in-progress"><i class="fa-solid fa-scissors"></i> En Peluquería</span>
+            <span class="status-pill completed"><i class="fa-solid fa-circle-check"></i> Completada</span>
+            <span class="status-pill cancelled"><i class="fa-solid fa-xmark"></i> Cancelada</span>
+          </div>
+        </div>
+
+        <div class="storybook-section">
+          <h2><i class="fa-solid fa-table"></i> 3. Componente Data Table (Directorio de Citas)</h2>
+          <div class="data-table-container" style="margin-top:1rem;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Código Cita</th>
+                  <th>Mascota / Raza</th>
+                  <th>Propietario</th>
+                  <th>Servicio</th>
+                  <th>Estado</th>
+                  <th>Total (CLP)</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>#KAI-98412</strong></td>
+                  <td>Milo (Caniche Toy)</td>
+                  <td>Carmen López (+56 9 1234 5678)</td>
+                  <td>Estilo Osito</td>
+                  <td><span class="status-pill in-progress">En Peluquería</span></td>
+                  <td><strong>$33.000 CLP</strong></td>
+                  <td>
+                    <button class="btn btn-outline btn-sm"><i class="fa-solid fa-eye"></i></button>
+                    <button class="btn btn-primary btn-sm"><i class="fa-brands fa-whatsapp"></i></button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>#KAI-54210</strong></td>
+                  <td>Bruno (Golden Retriever)</td>
+                  <td>Javier Ramírez</td>
+                  <td>Deslanado Profundo</td>
+                  <td><span class="status-pill confirmed">Confirmada</span></td>
+                  <td><strong>$50.000 CLP</strong></td>
+                  <td>
+                    <button class="btn btn-outline btn-sm"><i class="fa-solid fa-eye"></i></button>
+                    <button class="btn btn-primary btn-sm"><i class="fa-brands fa-whatsapp"></i></button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Script for Administrative Dashboard & Storybook Tabs -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Tab Navigation Switcher
+      const tabBtns = document.querySelectorAll(".tab-btn, .sidebar-item[data-tab]");
+      const tabPanels = document.querySelectorAll(".agenda-view-panel");
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          const targetTab = btn.dataset.tab;
+          if (!targetTab) return;
+
+          tabBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          tabPanels.forEach(panel => {
+            panel.classList.toggle("active", panel.id === targetTab);
+          });
+        });
+      });
+
+      // Agenda View Mode Switcher (Daily, Weekly, Monthly)
+      const modeBtns = document.querySelectorAll(".view-btn[data-mode]");
+      const subPanels = document.querySelectorAll(".agenda-subpanel");
+
+      modeBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          modeBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          const mode = btn.dataset.mode;
+          subPanels.forEach(panel => {
+            panel.style.display = panel.id === `mode-${mode}` ? "block" : "none";
+          });
+        });
+      });
+
+      // Quick New Modal Button Alert
+      document.getElementById("btn-quick-new")?.addEventListener("click", () => {
+        alert("Apertura de formulario de Reserva / Venta POS Rápida.");
+      });
+    });
+  </script>
+</body>
+</html>
