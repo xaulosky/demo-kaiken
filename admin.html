@@ -516,7 +516,222 @@
         });
       });
 
-      // Quick New Modal Button Alert
+  <!-- ==========================================================================
+       APPOINTMENT DETAIL & MEDICAL/GROOMING RECORD MODAL
+       ========================================================================== -->
+  <div class="modal-overlay" id="appointment-detail-modal">
+    <div class="appointment-modal-card">
+      <!-- Modal Header -->
+      <div class="app-modal-header">
+        <div style="display:flex; align-items:center; gap:0.75rem;">
+          <span class="status-pill purple" id="modal-app-status">En Peluquería</span>
+          <strong style="color:white; font-size:1.2rem; font-family:'Outfit';" id="modal-app-code">Cita #KAI-98412</strong>
+        </div>
+        <button type="button" class="modal-close-btn" id="btn-close-app-modal">&times;</button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="app-modal-body">
+        <!-- Pet Profile Banner -->
+        <div class="pet-profile-banner">
+          <div class="pet-avatar-lg">
+            <i class="fa-solid fa-dog"></i>
+          </div>
+          <div class="pet-meta-info">
+            <h3 id="modal-pet-name">Milo <span class="breed-badge" id="modal-pet-breed">Caniche Toy</span></h3>
+            <p class="owner-contact">
+              <i class="fa-solid fa-user"></i> <strong id="modal-owner-name">Carmen López</strong> • 
+              <i class="fa-solid fa-phone"></i> <span id="modal-owner-phone">+56 9 1234 5678</span>
+            </p>
+            <div class="pet-tags-row">
+              <span class="tag-chip">⚖️ 4.2 kg</span>
+              <span class="tag-chip">✂️ Pelo Rizado</span>
+              <span class="tag-chip warning">⚠️ Sensible al secador</span>
+            </div>
+          </div>
+          <a href="#" id="btn-modal-whatsapp" target="_blank" class="btn btn-primary btn-sm">
+            <i class="fa-brands fa-whatsapp"></i> WhatsApp
+          </a>
+        </div>
+
+        <!-- Service Breakdown Grid -->
+        <div class="app-detail-grid">
+          <div class="detail-box">
+            <h4><i class="fa-solid fa-scissors"></i> Servicio & Desglose</h4>
+            <div class="service-breakdown-list">
+              <div class="breakdown-item">
+                <span>Baño Spa & Mantenimiento</span>
+                <strong>$18.000 CLP</strong>
+              </div>
+              <div class="breakdown-item">
+                <span>Estilo Osito (Teddy Bear)</span>
+                <strong>+$10.000 CLP</strong>
+              </div>
+              <div class="breakdown-item">
+                <span>Suplemento Manto Rizado</span>
+                <strong>+$5.000 CLP</strong>
+              </div>
+              <div class="breakdown-item">
+                <span>Corte de Uñas</span>
+                <strong>+$4.000 CLP</strong>
+              </div>
+              <div class="breakdown-item">
+                <span>Lazo de Regalo</span>
+                <strong style="color:var(--status-completed);">GRATIS</strong>
+              </div>
+            </div>
+
+            <div class="detail-total-box">
+              <span>Total Cita:</span>
+              <strong id="modal-total-price">$37.000 CLP</strong>
+            </div>
+          </div>
+
+          <div class="detail-box">
+            <h4><i class="fa-solid fa-clock"></i> Programación & Estación</h4>
+            <div class="meta-row">
+              <span>Fecha & Hora:</span>
+              <strong id="modal-datetime-val">Mié 26 Ago, 10:30 AM</strong>
+            </div>
+            <div class="meta-row">
+              <span>Duración Estimada:</span>
+              <strong>105 minutos (1h 45m)</strong>
+            </div>
+            <div class="meta-row">
+              <span>Peluquero Asignado:</span>
+              <strong id="modal-groomer-val"><i class="fa-solid fa-user-gear"></i> Carlos M. (Estación 1)</strong>
+            </div>
+
+            <h4 style="margin-top: 1.25rem;"><i class="fa-solid fa-note-sticky"></i> Alergias & Indicaciones</h4>
+            <div class="notes-callout">
+              <i class="fa-solid fa-triangle-exclamation" style="color:#d97706; font-size:1.1rem;"></i>
+              <span>"Perro delicado en las orejas. Sensible con ruidos fuertes de secador. Usar champú hipoalergénico de avena."</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Status Switcher Bar -->
+        <div class="status-switcher-bar">
+          <span>Estado de la Cita:</span>
+          <div class="status-btn-group">
+            <button class="status-switch-btn yellow" data-status="pending">🟡 Pendiente</button>
+            <button class="status-switch-btn blue" data-status="confirmed">🔵 Confirmada</button>
+            <button class="status-switch-btn purple active" data-status="in-progress">🟣 En Peluquería</button>
+            <button class="status-switch-btn green" data-status="completed">🟢 Completar & Avisar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer Actions -->
+      <div class="app-modal-footer">
+        <button type="button" class="btn btn-outline" onclick="window.print()">
+          <i class="fa-solid fa-print"></i> Imprimir Ficha
+        </button>
+        <button type="button" class="btn btn-accent" id="btn-modal-pos-cobrar">
+          <i class="fa-solid fa-cash-register"></i> Ir a Cobrar POS
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script for Administrative Dashboard & Appointment Modal -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Tab Navigation Switcher
+      const tabBtns = document.querySelectorAll(".tab-btn, .sidebar-item[data-tab]");
+      const tabPanels = document.querySelectorAll(".agenda-view-panel");
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          const targetTab = btn.dataset.tab;
+          if (!targetTab) return;
+
+          tabBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          tabPanels.forEach(panel => {
+            panel.classList.toggle("active", panel.id === targetTab);
+          });
+        });
+      });
+
+      // Agenda View Mode Switcher (Daily, Weekly, Monthly)
+      const modeBtns = document.querySelectorAll(".view-btn[data-mode]");
+      const subPanels = document.querySelectorAll(".agenda-subpanel");
+
+      modeBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          modeBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          const mode = btn.dataset.mode;
+          subPanels.forEach(panel => {
+            panel.style.display = panel.id === `mode-${mode}` ? "block" : "none";
+          });
+        });
+      });
+
+      // Appointment Modal Logic
+      const modal = document.getElementById("appointment-detail-modal");
+      const closeBtn = document.getElementById("btn-close-app-modal");
+
+      const openAppointmentModal = (petName, breed, owner, phone, price, statusClass, statusText, groomer) => {
+        document.getElementById("modal-pet-name").childNodes[0].nodeValue = petName + " ";
+        document.getElementById("modal-pet-breed").textContent = breed;
+        document.getElementById("modal-owner-name").textContent = owner;
+        document.getElementById("modal-owner-phone").textContent = phone;
+        document.getElementById("modal-total-price").textContent = price;
+        document.getElementById("modal-groomer-val").innerHTML = `<i class="fa-solid fa-user-gear"></i> ${groomer}`;
+
+        const statusEl = document.getElementById("modal-app-status");
+        statusEl.className = `status-pill ${statusClass}`;
+        statusEl.textContent = statusText;
+
+        const waMsg = `¡Hola ${owner}! Te escribimos de Kaikén Pet Center para contarte sobre la cita de ${petName}.`;
+        document.getElementById("btn-modal-whatsapp").href = `https://wa.me/${phone.replace(/[^0-9]/g,'')}?text=${encodeURIComponent(waMsg)}`;
+
+        modal.classList.add("active");
+      };
+
+      // Open modal on click of any appointment block
+      document.querySelectorAll(".appointment-block").forEach(block => {
+        block.addEventListener("click", () => {
+          const petName = block.querySelector(".pet-name")?.textContent || "Milo (Caniche)";
+          const owner = block.querySelector(".owner-info")?.textContent.trim() || "Carmen López";
+          const price = block.querySelector("strong[style*='color:var(--accent)']")?.textContent || "$33.000 CLP";
+          const statusPill = block.querySelector(".status-pill");
+          const statusClass = statusPill?.classList.contains("purple") ? "purple" : statusPill?.classList.contains("blue") ? "blue" : "green";
+          const statusText = statusPill?.textContent || "En Peluquería";
+
+          openAppointmentModal(petName.split("(")[0].trim(), petName.includes("(") ? petName.split("(")[1].replace(")","") : "Mascota", owner, "+56 9 1234 5678", price, statusClass, statusText, "Carlos M. (Estación 1)");
+        });
+      });
+
+      // Close Modal
+      closeBtn?.addEventListener("click", () => modal.classList.remove("active"));
+      modal?.addEventListener("click", (e) => {
+        if (e.target === modal) modal.classList.remove("active");
+      });
+
+      // Switch status buttons in modal
+      document.querySelectorAll(".status-switch-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".status-switch-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const statusEl = document.getElementById("modal-app-status");
+          statusEl.className = `status-pill ${btn.dataset.status}`;
+          statusEl.textContent = btn.textContent;
+        });
+      });
+
+      // Go to POS button in modal
+      document.getElementById("btn-modal-pos-cobrar")?.addEventListener("click", () => {
+        modal.classList.remove("active");
+        document.querySelector('.tab-btn[data-tab="tab-pos"]')?.click();
+      });
+
+      // Quick New Button
       document.getElementById("btn-quick-new")?.addEventListener("click", () => {
         alert("Apertura de formulario de Reserva / Venta POS Rápida.");
       });
